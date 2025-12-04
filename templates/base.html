@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Vehicle Rental System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="page-overlay">
+
+    <header>
+        <h1>Vehicle Rental System</h1>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if session.get('user_id') %}
+
+                <!-- Greet user -->
+                <span class="small">Hi, {{ session.get('username') }}</span>
+
+                {% if session.get('is_admin') %}
+                    <!-- ADMIN LINKS ONLY -->
+                    <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+                    <a href="{{ url_for('reports') }}">View Reports</a>
+                {% else %}
+                    <!-- NORMAL USER LINKS ONLY -->
+                    <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+                {% endif %}
+
+                <!-- Common for both admin + user -->
+                <a href="{{ url_for('logout') }}">Logout</a>
+
+            {% else %}
+                <!-- Not logged-in visitor -->
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for cat, msg in messages %}
+                        <li class="flash {{ cat }}">{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+   
+
+</div>
+</body>
+</html>

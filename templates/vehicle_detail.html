@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width:900px; margin:0 auto; display:flex; gap:18px; align-items:flex-start;">
+
+  <div class="card" style="flex:1;">
+    <h2 style="margin-top:0;">{{ veh['name'] }} <small style="color:var(--muted); font-weight:600">({{ veh['model'] }})</small></h2>
+    <p style="margin-top:6px; color:var(--muted)">{{ veh['description'] }}</p>
+
+    <div style="margin-top:12px;">
+      <p><strong>Rent per day:</strong> ${{ veh['rent_per_day'] }}</p>
+      <p><strong>Status:</strong> <span style="text-transform:capitalize">{{ veh['status'] }}</span></p>
+    </div>
+
+    <div style="margin-top:16px;">
+      {% if veh['status'] == 'available' %}
+        <a class="btn btn-primary" href="{{ url_for('book', vid=veh['id']) }}">Book Now</a>
+      {% else %}
+        <span style="color:#ef4444; font-weight:700;">Currently not available</span>
+      {% endif %}
+
+      <a class="btn btn-ghost" style="margin-left:8px;" href="{{ url_for('home') }}">Back to list</a>
+    </div>
+  </div>
+
+  <div style="width:320px;">
+    <div class="card">
+      <h3 style="margin-top:0;">Quick Info</h3>
+      <p><strong>Model:</strong> {{ veh['model'] }}</p>
+      <p><strong>Daily Rent:</strong> ${{ veh['rent_per_day'] }}</p>
+      <p><strong>ID:</strong> {{ veh['id'] }}</p>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <h3 style="margin-top:0;">Help</h3>
+      <p style="color:var(--muted)">Need assistance? Contact admin or use the support email in your report.</p>
+
+      {% if session.get('is_admin') %}
+        <div style="margin-top:10px;">
+          <a class="btn btn-ghost" href="{{ url_for('edit_vehicle', vid=veh['id']) }}">Edit Vehicle</a>
+          <a class="btn" style="background:#ef4444;color:white;border-radius:8px;margin-left:6px" href="{{ url_for('delete_vehicle', vid=veh['id']) }}">Delete</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

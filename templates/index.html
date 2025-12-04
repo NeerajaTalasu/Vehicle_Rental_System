@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Banner + greeting -->
+<div style="display:flex; gap:16px; align-items:center; margin-bottom:18px; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85)); padding:14px; border-radius:12px;">
+  <div style="flex:1; display:flex; gap:12px; align-items:center;">
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="banner" style="width:120px; height:80px; object-fit:cover; border-radius:8px; box-shadow:0 4px 12px rgba(2,6,23,0.06)" />
+    <div>
+      {% if session.get('user_id') %}
+        <h2 style="margin:0;">Hi, {{ session.get('username') }}{% if session.get('is_admin') %} (Admin){% endif %} 👋</h2>
+        <p style="margin:4px 0; color:var(--muted)">Welcome back! Browse available vehicles below.</p>
+      {% else %}
+        <h2 style="margin:0;">Welcome to Vehicle Rental System</h2>
+        <p style="margin:4px 0; color:var(--muted)">Login or register to book a vehicle.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div style="display:flex; gap:8px;">
+    {% if session.get('user_id') and not session.get('is_admin') %}
+      <a class="btn btn-ghost" href="{{ url_for('my_bookings') }}">My Bookings</a>
+    {% endif %}
+    {% if session.get('is_admin') %}
+      <a class="btn btn-success" href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+    {% endif %}
+  </div>
+</div>
+
+<h2>Available Vehicles</h2>
+<div class="grid">
+    {% for v in vehicles %}
+    <div class="card">
+        <h3>{{ v['name'] }} ({{ v['model'] }})</h3>
+        <p>{{ v['description'] }}</p>
+        <p>Rent/day: ${{ v['rent_per_day'] }}</p>
+        <p>Status: {{ v['status'] }}</p>
+        <a class="btn btn-ghost" href="{{ url_for('vehicle_detail', vid=v['id']) }}">View</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

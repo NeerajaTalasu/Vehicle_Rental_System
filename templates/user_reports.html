@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Reports</h2>
+
+<div class="admin-panel" style="margin-bottom:18px;">
+  <h3>Summary</h3>
+  <p><strong>Total Bookings:</strong> {{ totals['total_bookings'] }}</p>
+  <p><strong>Total Spent:</strong> ${{ totals['total_spent'] }}</p>
+
+  <h3 style="margin-top:12px;">Bookings by Vehicle</h3>
+  {% if per_vehicle %}
+    <canvas id="userVehicleChart" height="140"></canvas>
+    <ul style="margin-top:12px;">
+      {% for p in per_vehicle %}
+        <li style="margin-bottom:6px;"><strong>{{ p['name'] }}</strong> — {{ p['times'] }} bookings — ${{ p['spent'] }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No bookings yet — book a vehicle and come back to see your report.</p>
+  {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const labels = {{ per_vehicle | map(attribute='name') | list | tojson }};
+  const counts = {{ per_vehicle | map(attribute='times') | list | tojson }};
+
+  if(labels.length){
+    const ctx = document.getElementById('userVehicleChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Bookings',
+          data: counts,
+          backgroundColor: 'rgba(59,130,246,0.85)',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins:{ legend:{ display:false } },
+        scales:{ y: { beginAtZero:true, precision:0 } }
+      }
+    });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports & Charts</h2>
+
+<div class="admin-panel" style="margin-bottom:18px;">
+  <h3>Total Earnings</h3>
+  <p style="font-size:22px; font-weight:700;">${{ earnings }}</p>
+
+  <h3 style="margin-top:12px;">Most Rented Vehicles</h3>
+  <canvas id="mostRentedChart" height="150"></canvas>
+
+  <h3 style="margin-top:18px;">Bookings (last 14 days)</h3>
+  <canvas id="bookingsTrend" height="120"></canvas>
+</div>
+
+<!-- Chart.js from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Convert server-side data to JS safely using tojson
+  // If you passed 'most_rented' as list of dicts, use map filter in Jinja to extract fields:
+  const mostRentedLabels = {{ most_rented | map(attribute='name') | list | tojson }};
+  const mostRentedCounts = {{ most_rented | map(attribute='times') | list | tojson }};
+
+  const ctx = document.getElementById('mostRentedChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: mostRentedLabels,
+      datasets: [{
+        label: 'Times Rented',
+        data: mostRentedCounts,
+        borderRadius: 6,
+        barPercentage: 0.6,
+        backgroundColor: 'rgba(59,130,246,0.85)'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins:{ legend:{ display:false } },
+      scales:{ y: { beginAtZero:true } }
+    }
+  });
+
+  // bookings trend - use chart_labels and chart_counts passed from Flask
+  const trendLabels = {{ chart_labels | tojson }};
+  const trendCounts = {{ chart_counts | tojson }};
+  const ctx2 = document.getElementById('bookingsTrend').getContext('2d');
+  new Chart(ctx2, {
+    type: 'line',
+    data: {
+      labels: trendLabels,
+      datasets: [{
+        label: 'Bookings',
+        data: trendCounts,
+        fill:true,
+        tension:0.3,
+        backgroundColor: 'rgba(16,185,129,0.12)',
+        borderColor: 'rgba(16,185,129,1)',
+        pointRadius:3
+      }]
+    },
+    options: { plugins:{ legend:{display:false} } }
+  });
+</script>
+{% endblock %}

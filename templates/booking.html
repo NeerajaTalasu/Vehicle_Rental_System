@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book: {{ veh['name'] }}</h2>
+<form method="post">
+    <label>Days</label><input name="days" type="number" min="1" value="1" required>
+    <label>Card (mock)</label><input name="card" required>
+    <button type="submit">Pay & Book</button>
+</form>
+{% endblock %}

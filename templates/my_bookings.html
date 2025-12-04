@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Bookings</h2>
+<div class="admin-panel">
+  {% if bookings %}
+    <ul class="list">
+      {% for b in bookings %}
+        <li>
+          <div>
+            <strong>{{ b['name'] }} {{ b['model'] }}</strong><br>
+            <small>Days: {{ b['days'] }} • Amount: ${{ b['total_amount'] }} • <em>{{ b['created_at'] }}</em></small>
+            {% if b.get('returned') %}
+              <div style="margin-top:6px;"><small style="color:#065f46">Returned on: {{ b.get('return_date') }}</small></div>
+            {% endif %}
+          </div>
+
+          <div style="text-align:right">
+            <a class="btn btn-ghost" href="{{ url_for('receipt', bid=b['id']) }}">View Receipt</a>
+
+            {% if not b.get('returned') %}
+              <form method="post" action="{{ url_for('return_booking', bid=b['id']) }}" style="display:inline-block; margin-left:8px;">
+                <button class="btn btn-primary" type="submit" onclick="return confirm('Confirm return of this vehicle?')">Return</button>
+              </form>
+            {% else %}
+              <span class="btn" style="background:#94a3b8; color:white; border-radius:8px; padding:8px 10px; margin-left:8px;">Returned</span>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No bookings yet. Browse vehicles and book one!</p>
+  {% endif %}
+</div>
+{% endblock %}

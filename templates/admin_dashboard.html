@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+  <a class="btn btn-success" href="{{ url_for('add_vehicle') }}">+ Add Vehicle</a>
+  <a class="btn btn-ghost" href="{{ url_for('reports') }}">View Reports & Charts</a>
+</div>
+
+<div class="admin-panel" style="margin-bottom:18px;">
+  <h3>Vehicles</h3>
+  <ul class="list">
+  {% for v in vehicles %}
+      <li>
+        <div>
+          <strong>{{ v['name'] }} - {{ v['model'] }}</strong><br>
+          <small>Status: {{ v['status'] }} • Rent/day: ${{ v['rent_per_day'] }}</small>
+        </div>
+        <div>
+          <a class="btn btn-ghost" href="{{ url_for('edit_vehicle', vid=v['id']) }}">Edit</a>
+          <a class="btn" style="background:#ef4444;color:white;border-radius:8px;margin-left:6px" href="{{ url_for('delete_vehicle', vid=v['id']) }}">Delete</a>
+        </div>
+      </li>
+  {% endfor %}
+  </ul>
+</div>
+
+<div class="admin-panel">
+  <h3>Recent Bookings</h3>
+  <ul class="list">
+  {% for b in bookings[:8] %}
+    <li>
+    <div>
+    <strong>#{{ b['id'] }}</strong> {{ b['username'] }} - {{ b['name'] }} • ${{ b['total_amount'] }}
+    {% if b.get('returned') %}
+      <small style="color:#065f46; margin-left:8px">• Returned</small>
+    {% endif %}
+    </div>
+    <div>
+       <a class="btn btn-ghost" href="{{ url_for('receipt', bid=b['id']) }}">Receipt</a>
+    </div>
+    </li>
+
+  {% endfor %}
+  </ul>
+</div>
+{% endblock %}

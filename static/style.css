@@ -1,0 +1,100 @@
+/* static/style.css (replace existing) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --primary:#3b82f6;
+  --accent:#10b981;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --glass: rgba(255,255,255,0.85);
+}
+
+*{box-sizing:border-box}
+/* use this body / overlay style instead of the heavy photo */
+body{
+  font-family: "Inter", Arial, sans-serif;
+  margin:0;
+  color:#0f172a;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); /* light soft gradient */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* overlay removed — pages are already readable with this lighter background */
+.page-overlay{
+  min-height:100vh;
+  padding-bottom:40px;
+}
+
+
+/* overlay to make text readable */
+.page-overlay{
+  min-height:100vh;
+  background: linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.86));
+  padding-bottom:40px;
+}
+
+/* header */
+header{
+  background: linear-gradient(90deg, var(--primary), #2563eb);
+  color:white;
+  padding:16px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+header h1{ margin:0; font-size:28px; font-weight:700; letter-spacing:-0.5px }
+nav a{ color:white; margin-left:12px; text-decoration:none; font-weight:600 }
+nav .small{ font-weight:500; opacity:0.95 }
+
+/* main area */
+main{ padding:20px 28px; max-width:1100px; margin:18px auto; }
+
+/* cards & grid */
+.grid{ display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
+.card{
+  background:var(--glass);
+  padding:14px;
+  border-radius:12px;
+  width:240px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.12);
+  border: 1px solid rgba(15,23,42,0.04);
+}
+.card h3{ margin:0 0 6px 0; font-size:18px }
+.card p{ margin:6px 0; color:var(--muted); font-size:14px }
+
+/* buttons */
+.btn{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+  border:none;
+}
+.btn-primary{ background:var(--primary); color:white; }
+.btn-ghost{ background:transparent; color:var(--primary); border:1px solid rgba(59,130,246,0.18) }
+.btn-success{ background:var(--accent); color:white; }
+
+/* forms */
+label{ display:block; margin-top:12px; font-weight:600 }
+input, textarea, select{ width:100%; padding:8px 10px; margin-top:6px; border-radius:8px; border:1px solid rgba(0,0,0,0.08); background:white }
+
+/* flashes */
+.flashes { list-style:none; padding:0; margin:10px 0; }
+.flash { padding:10px 12px; margin-bottom:8px; border-radius:8px; box-shadow:0 2px 6px rgba(2,6,23,0.06) }
+.flash.success{ background:#ecfdf5; color:#065f46 }
+.flash.danger{ background:#ffedea; color:#7f1d1d }
+
+/* admin tables & lists */
+.admin-panel{ background:var(--glass); padding:14px; border-radius:12px; box-shadow:0 8px 20px rgba(2,6,23,0.06) }
+.list { padding:0; }
+.list li { padding:8px 10px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border:1px solid rgba(2,6,23,0.04); background:white }
+
+/* responsive */
+@media(max-width:800px){
+  .grid{ justify-content:center }
+  main{ padding:12px; }
+  header{ padding:12px }
+}

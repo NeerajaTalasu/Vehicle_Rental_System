@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Receipt</h2>
+<p>Receipt ID: {{ b['receipt'] }}</p>
+<p>Vehicle: {{ b['name'] if b.get('name') else '' }} {{ b['model'] if b.get('model') else '' }}</p>
+<p>Amount: ${{ b['total_amount'] }}</p>
+<p>Days: {{ b['days'] }}</p>
+<p>Booked by: {{ b['username'] }}</p>
+{% endblock %}
